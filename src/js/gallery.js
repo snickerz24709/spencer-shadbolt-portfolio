@@ -16,7 +16,7 @@ function buildVideoCard(item) {
        href="https://www.youtube.com/watch?v=${item.youtubeId}"
        aria-label="Play ${item.title}">
       <img class="work-card-img" src="${thumb}" alt="${item.title}" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+           onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src.replace('maxresdefault','hqdefault');}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" />
       <div class="work-card-placeholder" style="display:none;">
         <div class="work-card-placeholder-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
