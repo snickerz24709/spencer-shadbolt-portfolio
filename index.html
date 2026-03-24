@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Spencer Shadbolt — Videographer &amp; Photographer" />
+  <title>Spencer Shadbolt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <!-- ─── Custom Cursor ──────────────────────────────────────────────────── -->
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!-- ─── Navigation ────────────────────────────────────────────────────── -->
+  <nav aria-label="Main navigation">
+    <a class="nav-logo" href="/" data-site-name>Spencer Shadbolt</a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav overlay -->
+  <div class="nav-mobile" role="dialog" aria-modal="true" aria-label="Navigation">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- ─── Hero ──────────────────────────────────────────────────────────── -->
+  <section id="hero" aria-label="Introduction">
+
+    <!-- Background — drop an image or video in public/images/ and update src -->
+    <div class="hero-bg">
+      <video class="hero-bg-media" autoplay muted loop playsinline aria-hidden="true">
+        <source src="/images/hero-bg.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-site-tagline></p>
+      <!-- JS splits the name into .word spans for the stagger animation -->
+      <h1 class="hero-name" data-site-name></h1>
+      <a class="hero-cta" href="#work">View Work</a>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+
+  </section>
+
+  <!-- ─── Work ──────────────────────────────────────────────────────────── -->
+  <section id="work" aria-label="Portfolio">
+    <p class="section-label fade-up">Selected Work</p>
+    <h2 class="section-title fade-up">Projects</h2>
+  </section>
+
+  <!-- Sticky section nav — rendered by section-nav.js -->
+  <div id="section-nav-rail"></div>
+
+  <!-- Category sections — rendered by gallery.js -->
+  <div id="work-sections"></div>
+
+  <!-- ─── About ─────────────────────────────────────────────────────────── -->
+  <section id="about" aria-label="About">
+    <p class="section-label fade-up">About</p>
+    <h2 class="section-title fade-up">The Story</h2>
+
+    <div class="about-grid">
+      <div class="about-photo-wrap fade-up">
+        <img
+          class="about-photo"
+          src="/images/Headshot.JPEG"
+          alt="Spencer Shadbolt"
+        />
+      </div>
+
+      <div class="about-text">
+        <p class="about-bio fade-up" data-site-bio></p>
+
+        <div class="about-stats fade-up">
+          <div class="about-stat">
+            <div class="about-stat-value">5+</div>
+            <div class="about-stat-label">Years experience</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-value">200+</div>
+            <div class="about-stat-label">Projects completed</div>
+          </div>
+        </div>
+
+        <a class="about-cta fade-up" href="#contact">
+          Get in touch
+          <span class="about-cta-line"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact ───────────────────────────────────────────────────────── -->
+  <section id="contact" aria-label="Contact">
+    <div class="contact-inner">
+      <h2 class="contact-heading fade-up">
+        Let's make<br /><em>something great</em>
+      </h2>
+
+      <a class="contact-email fade-up" href="#" data-site-email></a>
+
+    </div>
+
+    <footer>
+      <p class="footer-copy">
+        &copy; <span data-year></span> <span data-site-name></span>. All rights reserved.
+      </p>
+      <a class="footer-back-top" href="#" aria-label="Back to top">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"/>
+        </svg>
+        Top
+      </a>
+    </footer>
+  </section>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

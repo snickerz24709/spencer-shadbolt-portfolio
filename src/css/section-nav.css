@@ -1,0 +1,196 @@
+/* ─── Section Nav Rail ───────────────────────────────────────────────────────── */
+#section-nav-rail {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 90;
+}
+
+.section-nav {
+  background: rgba(8, 8, 8, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-nav-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 48px;
+  height: 52px;
+  /* Horizontally scrollable on mobile without scrollbar showing */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.section-nav-inner::-webkit-scrollbar { display: none; }
+
+/* ─── Buttons ────────────────────────────────────────────────────────────────── */
+.section-nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0 22px;
+  height: 100%;
+  cursor: none;
+  flex-shrink: 0;
+  transition: color 0.25s;
+}
+
+/* Remove left padding on first button so it aligns with page content */
+.section-nav-btn:first-child { padding-left: 0; }
+
+.section-nav-btn:hover  { color: rgba(240, 237, 230, 0.6); }
+.section-nav-btn.active { color: var(--text); }
+
+/* ─── Sliding indicator ──────────────────────────────────────────────────────── */
+.section-nav-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  /* Starts with 0 width so it doesn't flash on load */
+  width: 0;
+  transition: left 0.45s var(--ease-out), width 0.45s var(--ease-out);
+  pointer-events: none;
+}
+
+/* ─── Category sections ──────────────────────────────────────────────────────── */
+.category-section {
+  padding: 56px 48px 80px;
+}
+
+/* Tighten gap between consecutive sections */
+.category-section + .category-section {
+  padding-top: 24px;
+}
+
+/* ─── Section Banner ─────────────────────────────────────────────────────────── */
+.section-banner {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 36px;
+  background: #0b1520; /* fallback when video hasn't loaded */
+
+  /* Drop shadow — matches the card shadow depth */
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.6),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Vignette ────────────────────────────────────────────────────────────────
+   Radial gradient that darkens the edges while leaving the centre bright.
+   Sits above the video but below the text overlay. */
+.section-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 35%,
+    rgba(0, 0, 0, 0.28) 70%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── Chromatic aberration ────────────────────────────────────────────────────
+   Thin red fringe on the left/top edges, thin cyan fringe on right/bottom.
+   mix-blend-mode: screen adds the colour on top without washing out darks.
+   Floats above everything so it reads as a lens artifact on the whole frame. */
+.section-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right,
+      rgba(255, 20, 20, 0.09) 0%,
+      transparent 14%,
+      transparent 86%,
+      rgba(0, 160, 255, 0.09) 100%
+    ),
+    linear-gradient(to bottom,
+      rgba(255, 20, 20, 0.05) 0%,
+      transparent 14%,
+      transparent 86%,
+      rgba(0, 160, 255, 0.05) 100%
+    );
+  mix-blend-mode: screen;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.section-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.section-banner-overlay {
+  position: absolute;
+  inset: 0;
+  /* Gradient: strong on left where text sits, fades right */
+  background:
+    linear-gradient(to right, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.3) 55%, transparent 100%),
+    linear-gradient(to top, rgba(8, 8, 8, 0.5) 0%, transparent 50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 40px;
+  z-index: 3; /* above vignette, below chromatic aberration */
+}
+
+.section-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.section-banner-desc {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: rgba(240, 237, 230, 0.55);
+  max-width: 420px;
+  line-height: 1.65;
+}
+
+/* ─── Empty state ────────────────────────────────────────────────────────────── */
+.section-empty {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 40px 0;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .section-nav-inner { padding: 0 24px; }
+
+  .category-section { padding: 40px 24px 60px; }
+  .category-section + .category-section { padding-top: 16px; }
+
+  .section-banner { height: 200px; border-radius: 12px; }
+  .section-banner-overlay { padding: 24px; }
+}
